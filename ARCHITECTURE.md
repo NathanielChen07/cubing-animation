@@ -2,8 +2,8 @@
 
 reconkit turns a puzzle-solve reconstruction (a scramble, a solution split into steps, split times)
 into a vertical video. It has two layers: a **core** that knows about time, text, overlays, sound and
-video, and **puzzle plugins** that know about one puzzle. Megaminx is the first plugin. A 4x4 sliding
-puzzle is the second. They share no code outside the core.
+video, and **puzzle plugins** that know about one puzzle. Megaminx and cube3 are included plugins.
+They share no code outside the core.
 
 ## 1. Analysis of the original Megaminx project
 
@@ -33,14 +33,14 @@ it hard-coded the solver's name, the competition, "29.93" and "SUB-30".
 **What had to be redesigned for other kinds of puzzle**
 
 - **State:** the original assumed a per-sticker colour array transformed by permutations. That
-  doesn't fit sliding puzzles, clocks, Square-1 shape changes, or a recon with no "stickers" at all.
+  doesn't fit clocks, Square-1 shape changes, or a recon with no "stickers" at all.
   The core now never looks inside state.
 - **Rendering:** 3D sticker polygons and plane cuts are Megaminx-specific. The core asks the plugin
   for an RGBA image of a given state, partway through a given action.
 - **Moves:** "rotate one side of a cutting plane by a multiple of 72°" is now the plugin's private
   `Action.data`. The core sees only the action's text, kind, weight, animation length and move-count size.
 - **Inspection:** "leading rotations" is only a default (`Puzzle.inspection_count`).
-- **Scramble:** may be a move list or a position (the sliding puzzle accepts `1 2 3 / …`).
+- **Scramble:** may be a move list or a position.
 
 ## 2. Layers
 
@@ -71,7 +71,6 @@ reconkit/                       CORE: never imports a puzzle
 puzzles/                        PLUGINS: each exports PUZZLE
   megaminx/         geometry, model, notation, render3d, puzzle, tools/find_convention.py, template.toml
   cube3/            model, notation, render3d (slab painter: 1-2 adjacent layers turn), puzzle, template.toml
-  sliding/          puzzle (state/notation/renderer in one file), tools/phase_solver.py, template.toml
   _template/        skeleton for a new plugin
 
 projects/                       one folder per video: project.toml, assets/, out/
@@ -94,8 +93,8 @@ Design choices:
 - **State is opaque and immutable by convention.** The timeline stores the state before and after
   every event, so rendering any frame is random access (needed for parallel rendering).
 - **Animation is the plugin's job.** `render(state, action, progress, view)` gets the *before*
-  state, the action and an eased progress. A 3D puzzle rotates a layer, a sliding puzzle translates
-  tiles, a 2D diagram could cross-fade. The view context carries time, phase and marks so a plugin can
+  state, the action and an eased progress. A 3D puzzle rotates a layer; a 2D puzzle can animate
+  its state change or cross-fade. The view context carries time, phase and marks so a plugin can
   add presentation motion (the Megaminx sway and spin) without the core knowing about cameras.
 - **Presentation can live in state.** Megaminx state is `(colours, hold matrix)`, so the angled
   scramble view and the inspection turn into the solving frame are ordinary state, not special

@@ -4,13 +4,12 @@ A framework for vertical (Shorts-style) puzzle-solve reconstruction videos: anim
 scramble and solve cards that follow the solve, a Stackmat-style timer, title and outro cards, and
 real turning sounds cut from a recording.
 
-The puzzle is a plugin. Three ship with it:
+The puzzle is a plugin. Two ship with it:
 
 | Plugin | What it shows |
 |---|---|
 | `megaminx` | 3D dodecahedron, WCA Pochmann scrambles, colour-hold (`[XY]`) reconstruction notation |
 | `cube3` | 3x3 cube in 3D, WCA scrambles, standard notation (wide moves, slices, rotations) |
-| `sliding` | any W×H sliding-tile puzzle, position or move scrambles, 2D renderer |
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for how the core and plugins fit together, and for the
 analysis of the original Megaminx project.
@@ -99,7 +98,7 @@ inside it. Then set `puzzle = "<name>"` in a project. See ARCHITECTURE.md §3 an
 
 ```
 reconkit/    core framework (puzzle-agnostic)
-puzzles/     plugins: megaminx/, cube3/, sliding/, _template/
+puzzles/     plugins: megaminx/, cube3/, _template/
 projects/    one folder per video (project.toml, assets/, out/)
 legacy/      the original Megaminx scripts, unchanged
 ```

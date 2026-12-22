@@ -1,0 +1,37 @@
+# New sliding-puzzle reconstruction. Fill in, then: python3 -m reconkit render <this folder>
+[project]
+name = "my_sliding_solve"
+puzzle = "sliding"
+
+[puzzle]
+width = 4
+height = 4
+
+[meta]
+solver = ""
+event = "4x4 Sliding Puzzle"
+type = "Single"
+
+[reconstruction]
+result = 0.0
+scramble = """
+"""                          # a position "1 2 3 4 / 5 6 7 8 / ..." (0 = gap) or a move sequence
+solution = """
+"""                          # moves // step name
+
+[layout]
+puzzle_box = 720
+puzzle_center = [540, 1170]
+
+[timeline]
+scramble_hold = 2.5
+
+[overlays]
+timer = "digital"
+
+[overlays.scramble_card]
+title = "POSITION"
+rows = 4
+
+[audio]
+strategy = "synth"

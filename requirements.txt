@@ -1,0 +1,5 @@
+# Python 3.11+ (tomllib). macOS: video/audio use AVFoundation (swiftc, afconvert) - no ffmpeg needed.
+numpy
+scipy
+Pillow
+numba      # only for the sculpted megaminx look

@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+.DS_Store
+projects/*/out/*
+# keep the example render
+!projects/cube3_wr_276/out/3x3_wr_2.76.mp4

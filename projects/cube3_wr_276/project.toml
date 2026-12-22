@@ -1,0 +1,94 @@
+# Teodor Zajder — 2.76 3x3 single (former WR, first official sub-3)
+# Render:  python3 -m reconkit render projects/cube3_wr_276
+
+[project]
+name = "3x3_wr_2.76"
+puzzle = "cube3"
+
+[meta]
+solver = "Teodor Zajder"
+event = "3x3"
+type = "Single"
+record = "FORMER WORLD RECORD"
+competition = "GLS Big Cubes Gdańsk 2026"
+year = 2026
+round = "Round 1"
+attempt = "Solve 4"
+video = "https://www.youtube.com/watch?v=bTDZXzI_Ab8"
+
+[reconstruction]
+result = 2.76
+scramble = "L B R2 B' R2 U2 F D R2 U R2 F2 D2 R U B L2"
+# x' (blue top, white front) is the inspection rotation, done before the cube is set down for the solve. The source notation leaves it out, but it is the
+# only starting orientation that solves the scramble, and it is how the cube sits in the solve video.
+solution = """
+x' r' U F U' r U' r' U2 r' U r // xxxcross
+R U2' R2' U' R U R U2' R' // 4th pair
+U' F' r U R' U' r' F R // ZBLL
+"""
+
+[reconstruction.splits]      # END of each step, read off the solve video (30 fps, on-screen timer): +/- 0.03
+xxxcross = 1.12
+"4th pair" = 1.90
+ZBLL = 2.66
+
+[steps.stages]
+"CROSS + 3 PAIRS" = ["xxxcross"]
+"LAST F2L PAIR" = ["4th pair"]
+"LAST LAYER" = ["ZBLL"]
+
+[steps.override.xxxcross]
+chips = ["W"]
+[steps.override."4th pair"]
+chips = ["G", "R"]
+[steps.override.ZBLL]
+chips = ["Y"]
+
+[layout]
+fps = 60                     # 12+ turns per second: at 30 fps a turn would only get 2 frames
+
+[staging]                    # standard staging: 3D timer, spin after the scramble, no pauses around the solve
+enabled = true
+
+[timeline]
+scramble_move = 0.2          # only 17 moves, so slower than the megaminx scramble
+solve_lead = 0.32            # timer start -> first turn (measured from the video)
+solve_tail = 0.10            # last turn -> timer stop (measured from the video)
+
+[overlays]
+timer = "stackmat_gen4"
+timer_decimals = 3
+timer_final = 2.766          # what the Stackmat shows in the video; the official result is truncated to 2.76
+
+[overlays.title]
+pill = "FORMER WORLD RECORD"
+label = "3x3  ·  SINGLE"
+event = "GLS Big Cubes Gdańsk 2026  ·  Poland"
+
+[overlays.scramble_card]
+subtitle = "WCA OFFICIAL"
+footer = "Round 1  ·  Solve 4"
+per_row = 9
+
+[overlays.solve_card]
+footer = "Teodor Zajder  ·  GLS Big Cubes Gdańsk 2026"
+rows = 6                     # only 29 moves, so they are set larger than in the megaminx card
+row_height = 53
+max_chars = 17
+
+[overlays.badge]
+top = "FIRST"
+big = "SUB-3"
+
+[overlays.callout]
+title = "FIRST SUB-3 SOLVE"
+subtitle = "THE FIRST OFFICIAL 3x3 SINGLE UNDER 3 SECONDS"
+
+[theme.fonts]
+recon = ["sf_mono", 38, 0, "Bold"]
+
+[audio]
+strategy = "samples"
+recording = "assets/turns_recording.m4a"   # recording 20, same as megaminx_wr_2993
+seed = 29
+highpass_hz = 400

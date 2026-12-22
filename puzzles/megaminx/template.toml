@@ -1,0 +1,58 @@
+# New megaminx reconstruction. Fill in, then:
+#   python3 -m reconkit check  <this folder>     (does it solve? which step breaks?)
+#   python3 -m reconkit fix    <this folder>     (find a missing/wrong move)
+#   python3 puzzles/megaminx/tools/find_convention.py <this folder>   (if nothing solves at all)
+#   python3 -m reconkit stills <this folder> 2 10 30
+#   python3 -m reconkit render <this folder>
+
+[project]
+name = "my_megaminx_solve"
+puzzle = "megaminx"
+
+[puzzle]
+style = "sculpted"           # stickerless pieces with recessed panels; "stickered" = flat black look
+chirality = 1
+start = ["W", "E"]
+scramble_convention = "wca"
+
+[meta]
+solver = ""
+event = "Megaminx"
+type = "Single"
+record = ""                  # "WR", "CR", "NR" or empty
+competition = ""
+location = ""
+year = 2026
+round = ""
+attempt = ""                 # e.g. "Solve 4"
+
+[reconstruction]
+result = 0.0
+scramble = """
+"""
+# one step per line:  moves // step name.  [XY] = colour X on top, Y in front.
+solution = """
+"""
+
+[reconstruction.splits]      # optional: time at the END of a step
+
+[steps.stages]               # optional: small label under the step name
+"WHITE STAR" = ["Star"]
+
+[staging]
+enabled = true               # 3D timer, spin after the scramble, no pauses around the solve, drop at the end
+
+[overlays.scramble_card]
+subtitle = "WCA OFFICIAL"
+per_row = 8
+
+# [overlays.badge]           # optional sticker next to the big time
+# top = "NEW"
+# big = "WR"
+# [overlays.callout]         # optional banner when the timer stops
+# title = ""
+# subtitle = ""
+
+[audio]
+strategy = "samples"         # or "synth" if you have no recording
+recording = "assets/turns.m4a"

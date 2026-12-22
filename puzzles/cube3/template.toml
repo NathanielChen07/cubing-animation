@@ -1,0 +1,62 @@
+# New 3x3 reconstruction. Fill in, then:
+#   python3 -m reconkit check  <this folder>     (does it solve? which step breaks?)
+#   python3 -m reconkit fix    <this folder>     (find a missing/wrong move)
+#   python3 -m reconkit stills <this folder> 2 6 10
+#   python3 -m reconkit render <this folder>
+
+[project]
+name = "my_3x3_solve"
+puzzle = "cube3"
+
+# [puzzle]
+# style = "moyu"             # stickerless with MoYu's vivid colours and squarer centres (as in cube3_wr_347)
+# style = "tornado"          # stickerless QiYi Tornado V3: brighter, curved edge pieces (as in cube3_roux_wr_411)
+# style = "stickered"        # black cube with square stickers instead of the stickerless speed cube
+# solve_eye_dir = false      # the cube faces straight forward for the solve; false = keep the scramble's angled view
+
+[meta]
+solver = ""
+event = "3x3"
+type = "Single"
+record = ""                  # "WR", "CR", "NR" or empty
+competition = ""
+location = ""
+year = 2026
+round = ""
+attempt = ""                 # e.g. "Solve 4"
+
+[reconstruction]
+result = 0.0
+scramble = ""                # applied from white top, green front
+# one step per line:  moves // step name.  Start with the inspection rotation (e.g. x' or z2 y), if any.
+solution = """
+"""
+
+# turn_times = []            # optional: when each turn lands (one value per move after the inspection); replaces splits
+
+[reconstruction.splits]      # optional: time at the END of a step
+
+[steps.stages]               # optional: small label under the step name
+"LAST LAYER" = ["OLL", "PLL"]
+
+[staging]
+enabled = true               # 3D timer, spin after the scramble, no pauses around the solve, drop at the end
+
+# [timeline]                 # optional: measure these from the solve video
+# solve_lead = 0.32          # timer start -> first turn
+# solve_tail = 0.10          # last turn -> timer stop
+
+[overlays.scramble_card]
+subtitle = "WCA OFFICIAL"
+per_row = 9
+
+# [overlays.badge]           # optional sticker next to the big time
+# top = "NEW"
+# big = "WR"
+# [overlays.callout]         # optional banner when the timer stops
+# title = ""
+# subtitle = ""
+
+[audio]
+strategy = "samples"         # or "synth" if you have no recording
+recording = "assets/turns.m4a"

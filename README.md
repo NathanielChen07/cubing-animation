@@ -1,6 +1,6 @@
 # puzzle-recon (reconkit)
 
-A framework for vertical (Shorts-style) puzzle-solve reconstruction videos: animated puzzle,
+A framework for vertical (Shorts-style) Rubik's Cube solve reconstruction videos: animated puzzle,
 scramble and solve cards that follow the solve, a Stackmat-style timer, title and outro cards, and
 real turning sounds cut from a recording.
 
